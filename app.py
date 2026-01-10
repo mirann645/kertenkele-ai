@@ -1,58 +1,67 @@
 import streamlit as st
 import google.generativeai as genai
+from PIL import Image
+import base64
 
-# --- 1. AYARLAR ---
+# Sayfa ayarları
 st.set_page_config(page_title="Kertenkele AI", page_icon="🦎", layout="centered")
-st.title("🦎 Kertenkele AI")
-st.caption("Miran'ın Kişisel Asistanı")
 
-# GÜVENLİK AYARI: Anahtarı kodun içinden değil, gizli kasadan alıyoruz
-# Eğer bilgisayarında çalışıyorsan ve secrets dosyası yoksa hata vermesin diye try-except koyduk
-try:
-    if "GOOGLE_API_KEY" in st.secrets:
-        api_key = st.secrets["GOOGLE_API_KEY"]
-    else:
-        # Bilgisayarında test ederken buraya eski usul anahtarını yazabilirsin
-        # Ama GitHub'a yüklerken burayı boş bırak veya sil!
-        api_key = "BURAYA_ANAHTARINI_YAZABİLİRSİN_AMA_GİTHUB_İÇİN_SİL"
+# API Anahtarını Buraya Yapıştır (Seninkini buraya ekle!)
+GOOGLE_API_KEY = "BURAYA_KENDI_API_ANAHTARINI_YAZ"
+genai.configure(api_key=GOOGLE_API_KEY)
+
+# Modelleri tanımlayalım
+text_model = genai.GenerativeModel('gemini-1.5-flash')
+
+# Ses çalma fonksiyonu (HTML kullanarak)
+def autoplay_audio(text):
+    # Google'ın ücretsiz TTS servisini basitçe çağırıyoruz
+    tts_url = f"https://translate.google.com/translate_tts?ie=UTF-8&tl=tr&client=tw-ob&q={text.replace(' ', '+')}"
+    html_code = f'<iframe src="{tts_url}" allow="autoplay" style="display:none"></iframe>'
+    st.components.v1.html(html_code)
+
+st.title("🦎 Kertenkele AI v3.0 (Pro)")
+st.markdown("---")
+
+# Yan menü - Özellik Seçimi
+option = st.sidebar.selectbox(
+    'Bir Mod Seçin:',
+    ('Sohbet & Görsel Analiz', 'Görsel Oluşturma', 'Ayarlar')
+)
+
+if option == 'Sohbet & Görsel Analiz':
+    st.subheader("📸 Gözlemci ve Konuşmacı Modu")
     
-    genai.configure(api_key=api_key)
-except Exception as e:
-    st.error("API Anahtarı bulunamadı!")
+    uploaded_file = st.file_uploader("Bir resim yükle...", type=['png', 'jpg', 'jpeg'])
+    user_input = st.text_input("Mesajını yaz:")
+    
+    col1, col2 = st.columns(2)
+    with col1:
+        send_btn = st.button("Sadece Yazılı Cevap")
+    with col2:
+        voice_btn = st.button("Sesli Cevap Ver")
 
-# --- 2. BEYİN (Otomatik Bağlantı) ---
-@st.cache_resource
-def load_brain():
-    try:
-        model_list = [m.name for m in genai.list_models() if 'generateContent' in m.supported_generation_methods]
-        selected_model = next((m for m in model_list if 'flash' in m), model_list[0])
-        return genai.GenerativeModel(selected_model)
-    except:
-        return genai.GenerativeModel('gemini-pro')
+    if send_btn or voice_btn:
+        if uploaded_file is not None:
+            img = Image.open(uploaded_file)
+            st.image(img, caption='Analiz Edilen Resim', use_container_width=True)
+            response = text_model.generate_content([user_input if user_input else "Bu resimde ne görüyorsun?", img])
+        elif user_input:
+            response = text_model.generate_content(user_input)
+        
+        if 'response' in locals():
+            cevap = response.text
+            st.success(f"🦎 Kertenkele: {cevap}")
+            
+            if voice_btn:
+                autoplay_audio(cevap[:200]) # Çok uzun metinlerde hata vermemesi için ilk 200 karakter
 
-model = load_brain()
+elif option == 'Görsel Oluşturma':
+    st.subheader("🎨 Hayal Gücü Modu")
+    prompt = st.text_input("Ne çizmemi istersin? (Detaylı yazarsan harika olur)")
+    if st.button("Tasarla"):
+        response = text_model.generate_content(f"Bana şu görseli çok detaylı betimle: {prompt}")
+        st.write("🦎 Çizim Planım:", response.text)
 
-# --- 3. SOHBET ---
-if "messages" not in st.session_state:
-    st.session_state.messages = [{"role": "assistant", "content": "Selam Miran! Ben Kertenkele. İnternete çıktık mı? 🦎"}]
-
-for msg in st.session_state.messages:
-    if msg["role"] == "user":
-        st.chat_message("user", avatar="👤").write(msg["content"])
-    else:
-        st.chat_message("assistant", avatar="🦎").write(msg["content"])
-
-if prompt := st.chat_input("Buraya yaz..."):
-    st.session_state.messages.append({"role": "user", "content": prompt})
-    st.chat_message("user", avatar="👤").write(prompt)
-
-    with st.chat_message("assistant", avatar="🦎"):
-        placeholder = st.empty()
-        placeholder.markdown("Thinking...")
-        try:
-            full_prompt = f"Sen Kertenkele AI. Miran'ın asistanı. Kısa cevap ver. Soru: {prompt}"
-            response = model.generate_content(full_prompt)
-            placeholder.markdown(response.text)
-            st.session_state.messages.append({"role": "assistant", "content": response.text})
-        except Exception as e:
-            placeholder.error("Bir hata oluştu.")
+st.markdown("---")
+st.caption(f"Miran YAZAR | Cihaz: Samsung Galaxy A33 5G Destekli")
