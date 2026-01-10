@@ -3,70 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kertenkele AI - İndirme Merkezi</title>
+    <title>Kertenkele AI - İndir</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            text-align: center;
-            background: #121212;
+            background-color: #1a1a1a;
             color: white;
-            padding: 50px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: height: 100vh;
             margin: 0;
         }
         .container {
-            max-width: 800px;
-            margin: auto;
+            text-align: center;
+            padding: 20px;
+            background: #2d2d2d;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
-        h1 {
-            color: #00ff00;
-            font-size: 3rem;
-            margin-bottom: 10px;
-        }
-        .subtitle {
-            font-size: 1.2rem;
-            color: #888;
-            margin-bottom: 40px;
-        }
-        .card-container {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-        .card {
-            background: #1e1e1e;
-            padding: 30px;
-            border-radius: 20px;
-            width: 280px;
-            border: 2px solid #333;
-            transition: transform 0.3s, border-color 0.3s;
-        }
-        .card:hover {
-            transform: translateY(-10px);
-            border-color: #00ff00;
-        }
-        .icon {
-            font-size: 50px;
-            margin-bottom: 20px;
-        }
-        .btn {
-            background: #00ff00;
-            color: black;
-            padding: 12px 25px;
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: bold;
+        h1 { color: #4CAF50; }
+        .download-btn {
             display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+            background-color: #4CAF50;
+            border-radius: 8px;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .download-btn:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+        .windows-btn { background-color: #0078d7; }
+        .windows-btn:hover { background-color: #005a9e; }
+        .info {
             margin-top: 20px;
-            transition: background 0.3s;
-        }
-        .btn:hover {
-            background: #00cc00;
-        }
-        .footer {
-            margin-top: 50px;
-            color: #555;
-            font-size: 0.9rem;
+            font-size: 0.9em;
+            color: #aaa;
         }
     </style>
 </head>
@@ -74,27 +53,16 @@
 
     <div class="container">
         <h1>🦎 Kertenkele AI</h1>
-        <p class="subtitle">Miran tarafından geliştirilen yapay zeka asistanı artık cebinizde ve bilgisayarınızda!</p>
+        <p>Gelişmiş yapay zeka asistanını şimdi bilgisayarına kur.</p>
+        
+        <a href="https://github.com/mirann645/kertenkele-ai/releases/download/1.0.0/KertenkeleAI_setup.exe" class="download-btn windows-btn">
+            🪟 Windows için İndir (.exe)
+        </a>
 
-        <div class="card-container">
-            <div class="card">
-                <div class="icon">📱</div>
-                <h3>Android Sürümü</h3>
-                <p>Samsung (A33 5G dahil) ve tüm Android telefonlar için APK dosyası.</p>
-                <a href="https://github.com/mirann645/kertenkele-ai/raw/main/app-release.apk" class="btn">APK İndir</a>
-            </div>
-
-            <div class="card">
-                <div class="icon">💻</div>
-                <h3>Windows Sürümü</h3>
-                <p>Bilgisayarınızda kullanmak için hazırlanan özel EXE paketidir.</p>
-                <a href="https://github.com/mirann645/kertenkele-ai/raw/main/Kertenkele%20AI%201.0.zip" class="btn">ZIP (EXE) İndir</a>
-            </div>
-        </div>
-
-        <div class="footer">
-            <p>© 2026 Kertenkele AI - Miran YAZAR Gururla Sunar</p>
-            <p>Not: Uygulamayı kurarken "Bilinmeyen Kaynak" uyarısı alırsanız "Yine de yükle" diyerek devam edebilirsiniz.</p>
+        <div class="info">
+            <p>Not: Kurulum sırasında "Bilinmeyen Yayıncı" uyarısı alırsanız,<br> 
+            <b>"Ek Bilgi"</b> butonuna basıp <b>"Yine de Çalıştır"</b> diyerek devam edebilirsiniz.</p>
+            <p>🌐 Çalışmak için internet bağlantısı gerektirir.</p>
         </div>
     </div>
 
