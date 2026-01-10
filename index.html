@@ -3,66 +3,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kertenkele AI - İndir</title>
+    <title>Kertenkele AI - İndirme Merkezi</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #1a1a1a;
+            background-color: #121212;
             color: white;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            height: height: 100vh;
+            min-height: 100vh;
             margin: 0;
         }
         .container {
             text-align: center;
-            padding: 20px;
-            background: #2d2d2d;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            padding: 40px;
+            background: #1e1e1e;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+            max-width: 500px;
+            width: 90%;
         }
-        h1 { color: #4CAF50; }
+        h1 { color: #4CAF50; margin-bottom: 10px; }
+        p { color: #ccc; margin-bottom: 30px; }
+        
         .download-btn {
-            display: inline-block;
-            padding: 15px 30px;
-            margin: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 25px;
+            margin: 15px 0;
             font-size: 18px;
             font-weight: bold;
             text-decoration: none;
             color: white;
-            background-color: #4CAF50;
-            border-radius: 8px;
-            transition: transform 0.2s, background-color 0.2s;
+            border-radius: 10px;
+            transition: transform 0.2s, filter 0.2s;
         }
         .download-btn:hover {
-            background-color: #45a049;
-            transform: scale(1.05);
+            transform: scale(1.03);
+            filter: brightness(1.1);
         }
+        
         .windows-btn { background-color: #0078d7; }
-        .windows-btn:hover { background-color: #005a9e; }
-        .info {
-            margin-top: 20px;
-            font-size: 0.9em;
-            color: #aaa;
+        .android-btn { background-color: #3DDC84; color: #000; }
+        
+        .icon { margin-right: 10px; font-size: 24px; }
+
+        .info-box {
+            margin-top: 30px;
+            padding: 15px;
+            background: #282828;
+            border-radius: 10px;
+            font-size: 0.85em;
+            text-align: left;
+            border-left: 4px solid #4CAF50;
         }
+        .info-box b { color: #4CAF50; }
     </style>
 </head>
 <body>
 
     <div class="container">
         <h1>🦎 Kertenkele AI</h1>
-        <p>Gelişmiş yapay zeka asistanını şimdi bilgisayarına kur.</p>
+        <p>Yapay zeka asistanını istediğin cihazda kullanmaya başla.</p>
         
         <a href="https://github.com/mirann645/kertenkele-ai/releases/download/1.0.0/KertenkeleAI_setup.exe" class="download-btn windows-btn">
-            🪟 Windows için İndir (.exe)
+            <span class="icon">🪟</span> Windows (.exe) İndir
         </a>
 
-        <div class="info">
-            <p>Not: Kurulum sırasında "Bilinmeyen Yayıncı" uyarısı alırsanız,<br> 
-            <b>"Ek Bilgi"</b> butonuna basıp <b>"Yine de Çalıştır"</b> diyerek devam edebilirsiniz.</p>
-            <p>🌐 Çalışmak için internet bağlantısı gerektirir.</p>
+        <a href="https://github.com/mirann645/kertenkele-ai/releases/download/1.0.0/app-release.apk" class="download-btn android-btn">
+            <span class="icon">🤖</span> Android (.apk) İndir
+        </a>
+
+        <div class="info-box">
+            <b>Kurulum Notları:</b><br><br>
+            • <b>Windows:</b> "Bilinmeyen Yayıncı" uyarısı gelirse "Ek Bilgi" -> "Yine de Çalıştır" deyin.<br>
+            • <b>Android:</b> APK dosyasını açmak için "Bilinmeyen kaynaklardan uygulama yükle" iznini açın.<br>
+            • <b>Bağlantı:</b> Uygulamanın çalışması için aktif bir internet bağlantısı gereklidir.
         </div>
     </div>
 
